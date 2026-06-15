@@ -1,4 +1,4 @@
-import type { Generation, StreamHandlers } from './aiEdge';
+import type { LlmGeneration, LlmStreamHandlers } from './nativeBridge';
 
 /**
  * Content + helpers for the "생성형 AI 캐릭터 스튜디오" demo. When the on-device LLM is available the
@@ -106,9 +106,9 @@ export function generateSampleProfile(vibes: string[], theme: string): string {
 
 /**
  * Replays `text` as a simulated token stream so sample mode feels like a live generation. Returns a
- * {@link Generation} so the caller can cancel it exactly like a real one.
+ * {@link LlmGeneration} so the caller can cancel it exactly like a real one.
  */
-export function streamSample(text: string, h: StreamHandlers): Generation {
+export function streamSample(text: string, h: LlmStreamHandlers): LlmGeneration {
   const chars = Array.from(text);
   let i = 0;
   let cancelled = false;

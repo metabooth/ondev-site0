@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaArrowLeft, FaMagic, FaRedo, FaRegCommentDots, FaStop } from 'react-icons/fa';
-import type { Generation } from '../lib/aiEdge';
-import { isAiEdgeReady, streamPrompt } from '../lib/aiEdge';
+import type { LlmGeneration } from '../lib/nativeBridge';
+import { isLlmReady, streamPrompt } from '../lib/nativeBridge';
 import {
   THEMES,
   VIBES,
@@ -60,7 +60,7 @@ function AnnouncementPage() {
   const [error, setError] = useState('');
   const [usedSampleMode, setUsedSampleMode] = useState(false);
 
-  const genRef = useRef<Generation | null>(null);
+  const genRef = useRef<LlmGeneration | null>(null);
 
   // Cancel any in-flight generation when leaving the page.
   useEffect(() => () => genRef.current?.cancel(), []);
@@ -78,7 +78,7 @@ function AnnouncementPage() {
     setError('');
     setStatus('generating');
 
-    const real = isAiEdgeReady();
+    const real = isLlmReady();
     setUsedSampleMode(!real);
 
     const handlers = {
@@ -264,7 +264,7 @@ function AnnouncementPage() {
 }
 
 function StudioTopBar() {
-  const ready = isAiEdgeReady();
+  const ready = isLlmReady();
   return (
     <header className="flex items-center justify-between gap-4">
       <button

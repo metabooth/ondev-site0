@@ -2,7 +2,7 @@ import type { Character, RecommendedCharacter } from '../types';
 
 import featuredImage from '../assets/images/featured.jpg';
 import recommendImage from '../assets/images/recommend.jpg';
-import theDiceImage from '../assets/images/the-dice.jpg';
+import warFrontImage from '../assets/images/warfront.jpg';
 import chaesonghwaImage from '../assets/images/chaesonghwa.jpg';
 import killImage from '../assets/images/killkillkill.jpg';
 import cardeaImage from '../assets/images/cardea.jpg';
@@ -25,14 +25,16 @@ export const recommended: RecommendedCharacter = {
 
 export const characters: Character[] = [
   {
+    id: 'warfront',
     label: 'Hot',
-    title: 'THE DICE',
-    description: '신은, 주사위 놀이를 하는가',
-    meta: '판타지 · 어반판타지 · 현대판타지',
+    title: 'WAR FRONT',
+    description: '포화 속, 너의 명령만을 기다린다',
+    meta: '전쟁 · 밀리터리 · 전략',
     stats: '29.2K • 100',
-    image: theDiceImage
+    image: warFrontImage
   },
   {
+    id: 'chaesonghwa',
     label: 'New',
     title: '채송화',
     description: '헤어? 여기서 뭐하십니까? 숲다체 일...',
@@ -41,6 +43,7 @@ export const characters: Character[] = [
     image: chaesonghwaImage
   },
   {
+    id: 'kill-kill-kill',
     label: 'Hot',
     title: 'KILL KILL KILL',
     description: '뽑아라! 베어라! 죽여라! 검은 단원...',
@@ -49,6 +52,7 @@ export const characters: Character[] = [
     image: killImage
   },
   {
+    id: 'cardea',
     label: 'Hot',
     title: '카르데아 아카데미!',
     description: '아카데미 하렘물',
@@ -57,3 +61,8 @@ export const characters: Character[] = [
     image: cardeaImage
   }
 ];
+
+/** Looks up a character by id (falls back to the first). */
+export function getCharacterById(id: string | null | undefined): Character {
+  return characters.find((c) => c.id === id) ?? characters[0];
+}

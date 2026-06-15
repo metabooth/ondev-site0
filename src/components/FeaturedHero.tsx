@@ -1,4 +1,5 @@
 import { featured } from '../data/content';
+import { navigate } from '../hooks/useHashRoute';
 import { openChat } from '../lib/host';
 
 function FeaturedHero() {
@@ -26,7 +27,7 @@ function FeaturedHero() {
             내 채팅 보기
           </button>
           <button
-            onClick={openChat}
+            onClick={() => navigate('chat')}
             className="inline-flex items-center justify-center rounded-3xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
           >
             지금 시작하기

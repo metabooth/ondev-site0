@@ -1,4 +1,6 @@
 export interface Character {
+  /** 라우팅/조회용 안정 식별자 (예: 채팅 링크 `#/chat?c=<id>`) */
+  id: string;
   /** 캐릭터/스토리 제목 */
   title: string;
   /** 한 줄 소개 */

@@ -1,6 +1,6 @@
 import { FaRegCommentDots } from 'react-icons/fa';
 import type { Character } from '../types';
-import { openChat } from '../lib/host';
+import { navigate } from '../hooks/useHashRoute';
 
 interface CharacterCardProps {
   character: Character;
@@ -32,7 +32,7 @@ function CharacterCard({ character }: CharacterCardProps) {
         <div className="flex items-center justify-between gap-3 text-sm text-slate-300">
           <span>{character.stats}</span>
           <button
-            onClick={openChat}
+            onClick={() => navigate('chat', { c: character.id })}
             className="inline-flex items-center gap-2 rounded-3xl bg-slate-800/90 px-4 py-2 text-xs uppercase tracking-[0.25em] text-slate-300 transition hover:bg-slate-700"
           >
             <FaRegCommentDots /> 채팅하기

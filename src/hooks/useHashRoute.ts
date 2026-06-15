@@ -6,11 +6,13 @@ import { useEffect, useState } from 'react';
  * document while still giving each its own history entry — so the app's hardware Back works
  * naturally (the WebView goes back through the hash history before leaving the screen).
  */
-export type RouteName = 'home' | 'announcement';
+export type RouteName = 'home' | 'announcement' | 'chat';
+
+const ROUTES: RouteName[] = ['home', 'announcement', 'chat'];
 
 function parseHash(): RouteName {
   const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0];
-  return raw === 'announcement' ? 'announcement' : 'home';
+  return (ROUTES as string[]).includes(raw) ? (raw as RouteName) : 'home';
 }
 
 export function useHashRoute(): RouteName {
@@ -26,9 +28,16 @@ export function useHashRoute(): RouteName {
   return route;
 }
 
-/** Navigates to a route, pushing a new history entry (so Back returns to the previous view). */
-export function navigate(route: RouteName) {
-  window.location.hash = route === 'home' ? '#/' : `#/${route}`;
+/** Reads a query param from the current hash (e.g. `#/chat?c=warfront`). */
+export function getHashParam(key: string): string | null {
+  const q = window.location.hash.split('?')[1] ?? '';
+  return new URLSearchParams(q).get(key);
+}
+
+/** Navigates to a route (pushing a history entry), optionally with query params. */
+export function navigate(route: RouteName, params?: Record<string, string>) {
+  const query = params ? `?${new URLSearchParams(params).toString()}` : '';
+  window.location.hash = route === 'home' && !query ? '#/' : `#/${route}${query}`;
 }
 
 /** Goes back one entry, or home when there is no in-app history to pop. */

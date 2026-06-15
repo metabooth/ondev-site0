@@ -1,9 +1,13 @@
 import { useHashRoute } from './hooks/useHashRoute';
 import HomePage from './pages/HomePage';
 import AnnouncementPage from './pages/AnnouncementPage';
+import ChatPage from './pages/ChatPage';
 
 function App() {
   const route = useHashRoute();
+
+  // Full-screen, edge-to-edge experience (escapes the centered container).
+  if (route === 'chat') return <ChatPage />;
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">

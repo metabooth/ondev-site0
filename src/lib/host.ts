@@ -7,7 +7,7 @@
  * same links also work as true Android deep links (notifications, ACTION_VIEW), not just inside the
  * WebView. When the page is opened in a plain browser there is no host, so we show a hint instead.
  */
-import { isAiEdgeAvailable } from './aiEdge';
+import { isEmbedded } from './nativeBridge';
 import { showToast } from './toast';
 
 export type HostRoute = 'characters' | 'chat';
@@ -44,7 +44,7 @@ function fireDeepLink(uri: string) {
 
 /** Hands navigation off to the native host, or shows a hint when running outside the app. */
 export function openHostRoute(route: HostRoute) {
-  if (isAiEdgeAvailable()) {
+  if (isEmbedded()) {
     fireDeepLink(`${DEEPLINK_SCHEME}://${DEEPLINK_HOST[route]}`);
   } else {
     showToast(FALLBACK_HINT[route]);
