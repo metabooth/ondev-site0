@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install -D vite-plugin-singlefile)",
+      "PowerShell(npm run build)",
+      "Read(//d/d/works/android/gallery/Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/**)",
+      "Read(//d/d/works/android/gallery/Android/src/app/src/main/java/com/google/ai/edge/gallery/ui/**)",
+      "Read(//d/d/works/android/gallery/Android/src/app/src/main/java/com/google/ai/edge/gallery/**)",
+      "Read(//d/d/works/web-statics/sites-chats/src/assets/**)",
+      "Read(//d/d/works/web-statics/sites-chats/**)",
+      "Read(//d/d/works/web-statics/sites-chats/node_modules/react-icons/fa/**)",
+      "Bash(npm run *)"
+    ]
+  }
+}
