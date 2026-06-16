@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaArrowLeft, FaMagic, FaRedo, FaRegCommentDots, FaStop } from 'react-icons/fa';
-import type { LlmGeneration } from '../lib/nativeBridge';
-import { isLlmReady, streamPrompt } from '../lib/nativeBridge';
+import type { LlmGeneration } from '@on-dev/dash-chat';
+import { isLlmReady, streamPrompt } from '@on-dev/dash-chat';
 import {
   THEMES,
   VIBES,
@@ -10,7 +10,7 @@ import {
   streamSample,
 } from '../lib/characterStudio';
 import { goBack } from '../hooks/useHashRoute';
-import { openChat } from '../lib/host';
+import { openChat } from '@on-dev/dash-chat';
 
 type Status = 'idle' | 'generating' | 'done' | 'error';
 

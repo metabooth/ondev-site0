@@ -1,6 +1,6 @@
 import { featured } from '../data/content';
 import { navigate } from '../hooks/useHashRoute';
-import { openChat } from '../lib/host';
+import { openChat } from '@on-dev/dash-chat';
 
 function FeaturedHero() {
   return (

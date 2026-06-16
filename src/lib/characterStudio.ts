@@ -1,4 +1,4 @@
-import type { LlmGeneration, LlmStreamHandlers } from './nativeBridge';
+import type { LlmGeneration, LlmStreamHandlers } from '@on-dev/dash-chat';
 
 /**
  * Content + helpers for the "생성형 AI 캐릭터 스튜디오" demo. When the on-device LLM is available the

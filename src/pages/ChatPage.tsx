@@ -4,14 +4,14 @@ import { getCharacterById } from '../data/content';
 import { toChatCharacter } from '../lib/chat/character';
 import { useChat } from '../hooks/useChat';
 import { getHashParam, goBack } from '../hooks/useHashRoute';
-import { openCharacters } from '../lib/host';
+import { openCharacters } from '@on-dev/dash-chat';
 import ChatBubble from '../components/chat/ChatBubble';
 import EmotionOverlay from '../components/chat/EmotionOverlay';
 import MicOrb from '../components/chat/MicOrb';
 
 /**
  * Full-screen character chat — a web reimplementation of the native MainPage. Talks to the on-device
- * LLM/STT/TTS through the unified native bridge (`lib/nativeBridge`); falls back to a local mock reply
+ * LLM/STT/TTS through the unified native bridge (`@on-dev/dash-chat`); falls back to a local mock reply
  * in a plain browser so the screen is always usable.
  */
 function ChatPage() {

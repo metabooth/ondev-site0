@@ -1,4 +1,4 @@
-import type { LlmGeneration, LlmStreamHandlers } from '../nativeBridge';
+import type { LlmGeneration, LlmStreamHandlers } from '@on-dev/dash-chat';
 import type { ChatCharacter } from './types';
 
 /**

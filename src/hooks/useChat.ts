@@ -9,7 +9,7 @@ import {
   type LlmGeneration,
   type SttSession,
   type TtsUtterance,
-} from '../lib/nativeBridge';
+} from '@on-dev/dash-chat';
 import type { ChatCharacter, ChatMessage, EmotionCue } from '../lib/chat/types';
 import { buildChatPrompt } from '../lib/chat/prompt';
 import { streamMockReply } from '../lib/chat/mockLlm';
