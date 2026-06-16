@@ -28,7 +28,7 @@ export function useHashRoute(): RouteName {
   return route;
 }
 
-/** Reads a query param from the current hash (e.g. `#/chat?c=warfront`). */
+/** Reads a query param from the current hash (e.g. `#/chat?c=first-love`). */
 export function getHashParam(key: string): string | null {
   const q = window.location.hash.split('?')[1] ?? '';
   return new URLSearchParams(q).get(key);

@@ -2,7 +2,7 @@ import type { Character, RecommendedCharacter } from '../types';
 
 import featuredImage from '../assets/images/featured.jpg';
 import recommendImage from '../assets/images/recommend.jpg';
-import warFrontImage from '../assets/images/warfront.jpg';
+import firstLoveImage from '../assets/images/firstlove.svg';
 import chaesonghwaImage from '../assets/images/chaesonghwa.jpg';
 import killImage from '../assets/images/killkillkill.jpg';
 import cardeaImage from '../assets/images/cardea.jpg';
@@ -25,13 +25,13 @@ export const recommended: RecommendedCharacter = {
 
 export const characters: Character[] = [
   {
-    id: 'warfront',
-    label: 'Hot',
-    title: 'WAR FRONT',
-    description: '포화 속, 너의 명령만을 기다린다',
-    meta: '전쟁 · 밀리터리 · 전략',
-    stats: '29.2K • 100',
-    image: warFrontImage
+    id: 'first-love',
+    label: 'New',
+    title: '노을 지던 그 하굣길',
+    description: '벚꽃 흩날리던 그날, 너에게 못 한 말이 있어',
+    meta: '첫사랑 · 청춘 · 로맨스',
+    stats: '32.5K • 412',
+    image: firstLoveImage
   },
   {
     id: 'chaesonghwa',
