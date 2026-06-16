@@ -1,0 +1,90 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 노을진 하늘: 라벤더 → 복숭아빛 → 따뜻한 황금빛 -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5b4a7a" />
+      <stop offset="32%" stop-color="#b97aa0" />
+      <stop offset="58%" stop-color="#f29e92" />
+      <stop offset="78%" stop-color="#ffc78a" />
+      <stop offset="100%" stop-color="#ffe6b0" />
+    </linearGradient>
+    <!-- 지는 해 주변의 부드러운 빛무리 -->
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7e0" stop-opacity="0.95" />
+      <stop offset="35%" stop-color="#ffd98a" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#ffd98a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffaf0" />
+      <stop offset="70%" stop-color="#ffe9b8" />
+      <stop offset="100%" stop-color="#ffd98a" />
+    </radialGradient>
+    <!-- 잔잔히 빛나는 수면/들판 -->
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#caa56f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#3b2a3f" />
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+    <!-- 가장자리를 살짝 어둡게 감싸 추억 같은 분위기 -->
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#1a1226" stop-opacity="0.55" />
+    </radialGradient>
+  </defs>
+
+  <!-- 하늘 -->
+  <rect width="800" height="600" fill="url(#sky)" />
+
+  <!-- 해와 빛무리 -->
+  <circle cx="400" cy="360" r="260" fill="url(#sunGlow)" />
+  <circle cx="400" cy="360" r="64" fill="url(#sun)" />
+
+  <!-- 몽환적인 보케 (떠다니는 빛망울) -->
+  <g fill="#fff3d6">
+    <circle cx="120" cy="120" r="26" opacity="0.18" />
+    <circle cx="680" cy="90" r="18" opacity="0.16" />
+    <circle cx="600" cy="200" r="34" opacity="0.12" />
+    <circle cx="200" cy="240" r="14" opacity="0.2" />
+    <circle cx="720" cy="320" r="22" opacity="0.14" />
+    <circle cx="90" cy="330" r="30" opacity="0.1" />
+  </g>
+
+  <!-- 잔물결 이는 수면/들판 -->
+  <rect y="430" width="800" height="170" fill="url(#ground)" />
+  <ellipse cx="400" cy="432" rx="110" ry="10" fill="#ffe9b8" opacity="0.4" filter="url(#soft)" />
+  <g stroke="#ffd98a" stroke-opacity="0.25" stroke-width="2">
+    <line x1="260" y1="470" x2="540" y2="470" />
+    <line x1="300" y1="500" x2="500" y2="500" />
+    <line x1="330" y1="528" x2="470" y2="528" />
+  </g>
+
+  <!-- 노을을 바라보는 두 사람의 실루엣 (첫사랑의 한 장면) -->
+  <g fill="#2a1c33">
+    <!-- 사람 1 -->
+    <ellipse cx="362" cy="362" rx="11" ry="13" />
+    <path d="M362 374 q-16 4 -17 36 l0 32 q0 4 4 4 l26 0 q4 0 4 -4 l0 -32 q-1 -32 -17 -36 z" />
+    <!-- 맞잡은 손 -->
+    <path d="M378 416 q22 -6 44 0" stroke="#2a1c33" stroke-width="6" fill="none" stroke-linecap="round" />
+    <!-- 사람 2 (살짝 큰 키) -->
+    <ellipse cx="438" cy="352" rx="12" ry="14" />
+    <path d="M438 365 q-18 5 -19 40 l0 33 q0 4 4 4 l30 0 q4 0 4 -4 l0 -33 q-1 -35 -19 -40 z" />
+  </g>
+
+  <!-- 흩날리는 벚꽃잎 -->
+  <g fill="#ffd0dd">
+    <path d="M150 160 q8 -10 16 0 q-8 6 -16 0 z" opacity="0.85" transform="rotate(20 158 160)" />
+    <path d="M250 90 q8 -10 16 0 q-8 6 -16 0 z" opacity="0.8" transform="rotate(-15 258 90)" />
+    <path d="M560 130 q8 -10 16 0 q-8 6 -16 0 z" opacity="0.85" transform="rotate(35 568 130)" />
+    <path d="M640 260 q8 -10 16 0 q-8 6 -16 0 z" opacity="0.75" transform="rotate(-25 648 260)" />
+    <path d="M110 300 q8 -10 16 0 q-8 6 -16 0 z" opacity="0.8" transform="rotate(10 118 300)" />
+    <path d="M300 200 q6 -8 12 0 q-6 5 -12 0 z" opacity="0.7" transform="rotate(45 306 200)" />
+    <path d="M500 320 q6 -8 12 0 q-6 5 -12 0 z" opacity="0.7" transform="rotate(-40 506 320)" />
+    <path d="M210 380 q6 -8 12 0 q-6 5 -12 0 z" opacity="0.65" transform="rotate(15 216 380)" />
+    <path d="M690 400 q6 -8 12 0 q-6 5 -12 0 z" opacity="0.6" transform="rotate(-10 696 400)" />
+  </g>
+
+  <!-- 추억의 빛바랜 가장자리 -->
+  <rect width="800" height="600" fill="url(#vignette)" />
+</svg>
